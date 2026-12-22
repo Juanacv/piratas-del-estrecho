@@ -1,0 +1,20 @@
+{
+  "name": "@piratas/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de partidas online de Piratas del Estrecho (Node + Socket.io; el motor decide todas las reglas)",
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "socket.io-client": "^4.8.4",
+    "typescript": "^7.1.2"
+  }
+}

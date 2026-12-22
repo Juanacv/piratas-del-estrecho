@@ -1,0 +1,5 @@
+{
+  "extends": "../shared-engine/tsconfig.json",
+  "compilerOptions": { "types": ["node"], "lib": ["ES2023"], "skipLibCheck": true },
+  "include": ["src", "test"]
+}

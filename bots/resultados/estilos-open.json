@@ -1,0 +1,181 @@
+{
+ "gen": 3,
+ "entrants": [
+  {
+   "fleet": {
+    "name": "6S",
+    "ships": [
+     "sloop",
+     "sloop",
+     "sloop",
+     "sloop",
+     "sloop",
+     "sloop"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 1.408834670115096,
+    "hunt": 0.4796878511860036,
+    "caution": 0.11308561733595306,
+    "shipValue": 2050.898193401431,
+    "gamma": 0.9209585343301298,
+    "camp": 295.66967467493674
+   }
+  },
+  {
+   "fleet": {
+    "name": "6G",
+    "ships": [
+     "schooner",
+     "schooner",
+     "schooner",
+     "schooner",
+     "schooner",
+     "schooner"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 1.3,
+    "hunt": 0.4,
+    "caution": 0.35,
+    "shipValue": 800,
+    "gamma": 0.9,
+    "camp": 100
+   }
+  },
+  {
+   "fleet": {
+    "name": "6B",
+    "ships": [
+     "brigantine",
+     "brigantine",
+     "brigantine",
+     "brigantine",
+     "brigantine",
+     "brigantine"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 0.41205307184807727,
+    "hunt": 0.10297916110386915,
+    "caution": 0.2863704889425962,
+    "shipValue": 199.03647658201808,
+    "gamma": 0.8501394790224731,
+    "camp": 77.52911666496429
+   }
+  },
+  {
+   "fleet": {
+    "name": "6F",
+    "ships": [
+     "frigate",
+     "frigate",
+     "frigate",
+     "frigate",
+     "frigate",
+     "frigate"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 2.1499824054244945,
+    "hunt": 1.3539075183841753,
+    "caution": 0.10185132512051101,
+    "shipValue": 596.6149834425644,
+    "gamma": 0.8934790080413223,
+    "camp": 330.76386619628073
+   }
+  },
+  {
+   "fleet": {
+    "name": "6K",
+    "ships": [
+     "galleon",
+     "galleon",
+     "galleon",
+     "galleon",
+     "galleon",
+     "galleon"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 0.8578298440842818,
+    "hunt": 0.041600922631209,
+    "caution": 1.3986372455152618,
+    "shipValue": 319.73123758324624,
+    "gamma": 0.8634493823163212,
+    "camp": 16.554149520744897
+   }
+  },
+  {
+   "fleet": {
+    "name": "K2S+3K",
+    "ships": [
+     "galleon",
+     "sloop",
+     "sloop",
+     "galleon",
+     "galleon",
+     "galleon"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 1.1457501318053596,
+    "hunt": 0.6238129259393461,
+    "caution": 0.323254246059216,
+    "shipValue": 284.3672844202334,
+    "gamma": 0.8954732187651098,
+    "camp": 77.87800575494957
+   }
+  },
+  {
+   "fleet": {
+    "name": "2GF+3F",
+    "ships": [
+     "schooner",
+     "schooner",
+     "frigate",
+     "frigate",
+     "frigate",
+     "frigate"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 0.4096149243223845,
+    "hunt": 0.026059936581965176,
+    "caution": 0.6384137178747745,
+    "shipValue": 295.2511439151452,
+    "gamma": 0.865388746354729,
+    "camp": 27.329793546576504
+   }
+  },
+  {
+   "fleet": {
+    "name": "KFG+KFG",
+    "ships": [
+     "galleon",
+     "frigate",
+     "schooner",
+     "galleon",
+     "frigate",
+     "schooner"
+    ],
+    "captains": 3
+   },
+   "style": {
+    "attack": 1.6797277039706104,
+    "hunt": 0.1753953364789158,
+    "caution": 0.325669350837603,
+    "shipValue": 211.1065815543033,
+    "gamma": 0.8675961577147245,
+    "camp": 34.61554506586896
+   }
+  }
+ ]
+}

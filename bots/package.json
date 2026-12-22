@@ -1,0 +1,10 @@
+{
+  "name": "@piratas/bots",
+  "version": "0.1.0",
+  "description": "Bots y simulador de equilibrio sobre shared-engine",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "balance": "node src/balance.ts"
+  }
+}

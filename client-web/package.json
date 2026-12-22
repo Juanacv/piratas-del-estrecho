@@ -1,0 +1,27 @@
+{
+  "name": "@piratas/client-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cliente web de Piratas del Estrecho: partidas locales contra un bot o entre dos jugadores en el mismo equipo",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "pinia": "^4.1.1",
+    "socket.io-client": "^4.8.4",
+    "three": "^0.188.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vue-tsc": "^3.4.4"
+  }
+}

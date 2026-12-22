@@ -1,0 +1,161 @@
+[
+ {
+  "fleet": {
+   "name": "6S+4c",
+   "ships": [
+    "sloop",
+    "sloop",
+    "sloop",
+    "sloop",
+    "sloop",
+    "sloop"
+   ],
+   "captains": 4
+  },
+  "style": {
+   "attack": 0.7980277097341889,
+   "hunt": 0.12910022879477195,
+   "caution": 0.11798858857778781,
+   "shipValue": 358.3479353953457,
+   "gamma": 0.8432237747870386,
+   "camp": 286.13775475318414
+  }
+ },
+ {
+  "fleet": {
+   "name": "4G+2c",
+   "ships": [
+    "schooner",
+    "schooner",
+    "schooner",
+    "schooner"
+   ],
+   "captains": 2
+  },
+  "style": {
+   "attack": 1.1891093707037517,
+   "hunt": 0.34301308964794663,
+   "caution": 0.3686287529638453,
+   "shipValue": 598.9441431239833,
+   "gamma": 0.9307352405227721,
+   "camp": 132.7747324211739
+  }
+ },
+ {
+  "fleet": {
+   "name": "F2G+1c",
+   "ships": [
+    "frigate",
+    "schooner",
+    "schooner"
+   ],
+   "captains": 1
+  },
+  "style": {
+   "attack": 1.3307948279189281,
+   "hunt": 0.5087690416386245,
+   "caution": 0.14388853020445302,
+   "shipValue": 831.4275171262886,
+   "gamma": 0.8919033371098339,
+   "camp": 94.66919296703585
+  }
+ },
+ {
+  "fleet": {
+   "name": "F4S",
+   "ships": [
+    "frigate",
+    "sloop",
+    "sloop",
+    "sloop",
+    "sloop"
+   ],
+   "captains": 0
+  },
+  "style": {
+   "attack": 1.0764141267319534,
+   "hunt": 0.9558907805747607,
+   "caution": 0.39135973853677425,
+   "shipValue": 557.2867054071286,
+   "gamma": 0.8868361205607653,
+   "camp": 270.96983724855187
+  }
+ },
+ {
+  "fleet": {
+   "name": "FBS",
+   "ships": [
+    "frigate",
+    "brigantine",
+    "sloop"
+   ],
+   "captains": 0
+  },
+  "style": {
+   "attack": 0.5997008744287721,
+   "hunt": 0.15805446871776982,
+   "caution": 0.26984351934764006,
+   "shipValue": 307.8780714671591,
+   "gamma": 0.9224418470449746,
+   "camp": 11.16004646816342
+  }
+ },
+ {
+  "fleet": {
+   "name": "2BS+3c",
+   "ships": [
+    "brigantine",
+    "brigantine",
+    "sloop"
+   ],
+   "captains": 3
+  },
+  "style": {
+   "attack": 0.7298243404622828,
+   "hunt": 0.22674833155721585,
+   "caution": 0.5543076116997829,
+   "shipValue": 438.4387474378094,
+   "gamma": 0.8974408599920571,
+   "camp": 17.160126807526673
+  }
+ },
+ {
+  "fleet": {
+   "name": "B2GS+1c",
+   "ships": [
+    "brigantine",
+    "schooner",
+    "schooner",
+    "sloop"
+   ],
+   "captains": 1
+  },
+  "style": {
+   "attack": 1.8592488814381165,
+   "hunt": 0.3263979043383337,
+   "caution": 0.5362059194617536,
+   "shipValue": 849.1011627392214,
+   "gamma": 0.8896422228589654,
+   "camp": 21.83279403488028
+  }
+ },
+ {
+  "fleet": {
+   "name": "K2S+1c",
+   "ships": [
+    "galleon",
+    "sloop",
+    "sloop"
+   ],
+   "captains": 1
+  },
+  "style": {
+   "attack": 0.5622438942953742,
+   "hunt": 0.26298484547343404,
+   "caution": 0.9281638420707571,
+   "shipValue": 365.0467742040868,
+   "gamma": 0.905434786528349,
+   "camp": 12.093420800081008
+  }
+ }
+]

@@ -1,0 +1,5 @@
+{
+  "extends": "../shared-engine/tsconfig.json",
+  "compilerOptions": { "types": ["node"], "typeRoots": ["../shared-engine/node_modules/@types"] },
+  "include": ["src", "test"]
+}
