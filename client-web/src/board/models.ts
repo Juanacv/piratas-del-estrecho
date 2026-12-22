@@ -2,6 +2,7 @@
 // Escala relativa al Galeon (90 % del diametro del hexagono), proa hacia +x, color de equipo en franja, ribete y banderin.
 import * as THREE from 'three';
 import { HEX_FACE_TO_FACE, SHIPS, TEAM_COLORS, type PlayerId, type ShipClass } from '@engine';
+import { foreAftSail, jibSail, RIGS, squareSails } from './rigs.ts';
 
 const mats = new Map<string, THREE.Material>();
 /** Material plano (PBR metallic 0, roughness 0.85, normales por cara) cacheado por color. */
@@ -37,44 +38,86 @@ const extrude = (shape: THREE.Shape, depth: number): THREE.BufferGeometry => {
 
 export interface ShipModel { root: THREE.Group; body: THREE.Group }
 
-/** Barco: raiz (posicion y rumbo) > cuerpo (balanceo) > casco, franja de equipo, cubierta, palos, velas y banderin. */
+/** Barco: raiz (posicion y rumbo) > cuerpo (balanceo) > casco, castillos, portas, palos, velas y banderin segun RIGS. */
 export const makeShip = (cls: ShipClass, owner: PlayerId, damaged: boolean): ShipModel => {
-  const spec = SHIPS[cls];
+  const spec = SHIPS[cls]; const rig = RIGS[cls];
   const L = 0.9 * HEX_FACE_TO_FACE * spec.modelScale;
-  const W = L * 0.34;
+  const W = L * rig.width;
   const team = teamColor(owner);
+  const gold = mat('#d9a92e', { metalness: 0.6, roughness: 0.35 });
   const root = new THREE.Group(); const body = new THREE.Group(); root.add(body);
-  const hullH = L * 0.16;
+  const hullH = L * rig.hullH;
+  const deckY = hullH * 0.6;
   body.add(mesh(extrude(hullShape(L, W), hullH), mat(damaged ? '#5a3b22' : '#7a4e2b'), 0, -hullH * 0.35, 0));
   body.add(mesh(extrude(hullShape(L * 1.01, W * 1.04), hullH * 0.22), mat(team), 0, hullH * 0.45, 0));
+  if (rig.gilt) body.add(mesh(extrude(hullShape(L * 1.015, W * 1.05), hullH * 0.07), gold, 0, hullH * 0.3, 0));
   body.add(mesh(extrude(hullShape(L * 0.94, W * 0.88), 0.02), mat('#c79a5b'), 0, hullH * 0.66, 0));
-  // castillo de popa
-  body.add(mesh(new THREE.BoxGeometry(L * 0.2, hullH * 0.6, W * 0.8), mat('#6b4325'), -L * 0.36, hullH * 0.95, 0));
-  const mastH = L * 0.72;
-  const xs = spec.masts === 1 ? [0.05] : spec.masts === 2 ? [0.18, -0.12] : [0.25, 0.02, -0.2];
+  // portas: costado recto del casco (de -0.32 L a 0.14 L), filas hacia abajo
+  for (let r = 0; r < rig.gunRows; r++) {
+    for (let i = 0; i < rig.ports; i++) {
+      const x = rig.ports === 1 ? -0.1 * L : -0.32 * L + (0.46 * L * i) / (rig.ports - 1);
+      for (const z of [-1, 1]) body.add(mesh(new THREE.BoxGeometry(L * 0.04, hullH * 0.16, 0.01), mat('#1a1008'), x, hullH * (0.22 - 0.3 * r), z * (W / 2 + 0.004)));
+    }
+  }
+  // castillos
+  if (rig.stern > 0) {
+    const sh = hullH * rig.stern;
+    body.add(mesh(new THREE.BoxGeometry(L * 0.24, sh, W * 0.86), mat('#6b4325'), -L * 0.37, deckY + sh / 2, 0));
+    if (rig.gilt) {
+      body.add(mesh(new THREE.BoxGeometry(L * 0.25, sh * 0.08, W * 0.9), gold, -L * 0.37, deckY + sh, 0));
+      body.add(mesh(new THREE.BoxGeometry(0.01, sh * 0.5, W * 0.6), gold, -L * 0.495, deckY + sh * 0.55, 0)); // espejo de popa
+      for (const z of [-1, 1]) body.add(mesh(new THREE.IcosahedronGeometry(L * 0.025, 0), mat('#ffd27a', { emissive: '#ffb000', emissiveIntensity: 0.9 }), -L * 0.5, deckY + sh * 1.15, z * W * 0.3));
+    }
+  }
+  if (rig.fore > 0) {
+    const fh = hullH * rig.fore;
+    body.add(mesh(new THREE.BoxGeometry(L * 0.16, fh, W * 0.72), mat('#6b4325'), L * 0.22, deckY + fh / 2, 0));
+    if (rig.gilt) body.add(mesh(new THREE.BoxGeometry(L * 0.17, fh * 0.12, W * 0.76), gold, L * 0.22, deckY + fh, 0));
+  }
+  // palos y velas
+  const mastMax = L * 0.75;
   const sailM = mat(damaged ? '#8f8a80' : '#f1e8d2', { side: THREE.DoubleSide });
-  xs.forEach((fx, i) => {
-    const x = fx * L; const h = mastH * (i === 0 && spec.masts > 1 ? 0.9 : 1);
-    body.add(mesh(new THREE.CylinderGeometry(0.022, 0.03, h, 6), mat('#4a3320'), x, hullH * 0.6 + h / 2, 0));
-    // dos velas cuadras por palo, perpendiculares a la eslora; la danada queda rasgada (mas estrecha y torcida)
-    for (const [k, fy] of [[1, 0.42], [0.8, 0.75]] as const) {
-      const sw = W * 1.5 * k * (damaged ? 0.75 : 1); const sh = h * 0.28;
-      const sail = mesh(new THREE.PlaneGeometry(sw, sh, 2, 1), sailM, x + 0.02, hullH * 0.6 + h * fy, 0);
-      sail.rotation.y = Math.PI / 2;
-      if (damaged) sail.rotation.z = 0.12 * (i % 2 ? 1 : -1);
+  const shapeMesh = (pts: [number, number][], x: number, y: number): THREE.Mesh => {
+    const s = new THREE.Shape(); pts.forEach(([px, py], i) => (i ? s.lineTo(px, py) : s.moveTo(px, py))); s.closePath();
+    return mesh(new THREE.ShapeGeometry(s), sailM, x, y, 0);
+  };
+  rig.masts.forEach((m, i) => {
+    const x = m.x * L; const h = mastMax * m.h;
+    body.add(mesh(new THREE.CylinderGeometry(0.02, 0.03, h, 6), mat('#4a3320'), x, deckY + h / 2, 0));
+    if (m.sail === 'square') {
+      squareSails(m, h).forEach((s, k) => {
+        const sw = W * s.w * (damaged ? 0.75 : 1);
+        const sail = mesh(new THREE.PlaneGeometry(sw, s.sh, 2, 1), sailM, x + 0.02, deckY + s.y, 0);
+        sail.rotation.y = Math.PI / 2;
+        if (damaged) sail.rotation.z = 0.12 * ((i + k) % 2 ? 1 : -1);
+        body.add(sail);
+        if (k === 0) { // ribete de equipo en la vela baja
+          const trim = mesh(new THREE.PlaneGeometry(sw, s.sh * 0.14), mat(team, { side: THREE.DoubleSide }), x + 0.025, deckY + s.y - s.sh * 0.43, 0);
+          trim.rotation.y = Math.PI / 2; body.add(trim);
+        }
+      });
+    } else {
+      const sail = shapeMesh(foreAftSail(m, L, h).map(([px, py]) => [px * (damaged ? 0.8 : 1), py]), x, deckY);
+      if (damaged) sail.rotation.y = 0.15;
       body.add(sail);
-      // ribete de equipo en la vela baja
-      if (fy < 0.5) {
-        const trim = mesh(new THREE.PlaneGeometry(sw, sh * 0.14), mat(team, { side: THREE.DoubleSide }), x + 0.025, hullH * 0.6 + h * fy - sh * 0.43, 0);
-        trim.rotation.y = Math.PI / 2; body.add(trim);
+      if (m.sail === 'lateen') { // verga inclinada
+        const [[x1, y1], [x2, y2]] = foreAftSail(m, L, h);
+        const yard = mesh(new THREE.CylinderGeometry(0.012, 0.012, Math.hypot(x2 - x1, y2 - y1), 5), mat('#4a3320'), x + (x1 + x2) / 2, deckY + (y1 + y2) / 2, 0.01);
+        yard.rotation.z = Math.atan2(y2 - y1, x2 - x1) - Math.PI / 2; body.add(yard);
       }
     }
   });
-  // banderin del palo mayor
-  const main = xs[Math.floor(xs.length / 2)] * L;
+  if (rig.jib) {
+    const first = rig.masts[0];
+    body.add(shapeMesh(jibSail(first.x * L, L, mastMax * first.h), 0, deckY));
+    const bow = mesh(new THREE.CylinderGeometry(0.012, 0.018, L * 0.2, 5), mat('#4a3320'), L * 0.55, deckY + 0.03, 0);
+    bow.rotation.z = -Math.PI / 2 + 0.25; body.add(bow);
+  }
+  // banderin del palo mas alto
+  const tall = rig.masts.reduce((a, b) => (b.h > a.h ? b : a));
   const flag = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -0.12, 0), new THREE.Vector3(-0.28, -0.06, 0)]);
   flag.computeVertexNormals();
-  body.add(mesh(flag, mat(team, { side: THREE.DoubleSide }), main, hullH * 0.6 + mastH + 0.06, 0));
+  body.add(mesh(flag, mat(team, { side: THREE.DoubleSide }), tall.x * L, deckY + mastMax * tall.h + 0.06, 0));
   if (damaged) {
     const smoke = new THREE.Group(); smoke.name = 'fx_smoke';
     for (let i = 0; i < 3; i++) smoke.add(mesh(new THREE.IcosahedronGeometry(0.09 + i * 0.03, 0), mat('#2b2b2b', { transparent: true, opacity: 0.75 }), -L * 0.1 + i * 0.05, hullH + 0.25 + i * 0.18, 0));
